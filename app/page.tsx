@@ -30,7 +30,7 @@ export default function Home() {
         <section id="about" className="block">
           <h2>About</h2>
           <p className="lede">
-            I’m finishing a BSc in Computer Science at the University of Toronto in 2027, with a focus in Technology Leadership and a minor in Visual Studies. I’m a University of Toronto Scholar and a Loran Scholar.
+            I’m finishing a BSc in Computer Science at the University of Toronto in 2027, with a focus in Technology Leadership and a minor in Visual Studies. I’m a University of Toronto Scholar.
           </p>
           <p className="contact">
             <CopyEmail email="akshata.s.kulk@gmail.com" />

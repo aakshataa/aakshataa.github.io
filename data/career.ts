@@ -3,7 +3,6 @@ export type Stat = { to: number; prefix?: string; suffix?: string; label: string
 type Entry = {
   id: string;
   title: string;
-  when: string;
   stack: string[];
   summary: string;
   stats: Stat[];
@@ -13,6 +12,7 @@ type Entry = {
 
 export type Role = Entry & {
   org: string;
+  when: string;
   orgUrl?: string;
   // e.g. [{ name: "Prof. Jane Doe", url: "https://..." }]
   advisors?: { name: string; url?: string }[];
@@ -35,7 +35,7 @@ export const roles: Role[] = [
   },
   {
     id: "citi",
-    title: "Software Engineer",
+    title: "Software Engineering Intern",
     org: "Citi Bank",
     when: "May – Aug 2026",
     stack: ["Python", "SQL", "MCP", "pgvector", "Databricks", "Angular"],
@@ -76,7 +76,6 @@ export const projects: Project[] = [
     id: "period-purse",
     title: "The Period Purse",
     tagline: "Project Lead · menstrual cycle tracking app for a non-profit",
-    when: "Sept 2026 – Present",
     stack: ["React Native", "Node.js"],
     summary:
       "Leading a team of 8 building a menstrual cycle tracking app with a non-profit, from architecture to coordination.",
@@ -87,7 +86,6 @@ export const projects: Project[] = [
     id: "bye-bye-bias",
     title: "Bye Bye Bias",
     tagline: "Partnered with Cash App · dashboard for bias in model training data",
-    when: "Sept – Dec 2024",
     stack: ["Django", "React", "TypeScript", "Jest"],
     summary:
       "A dashboard that quantifies and visualizes bias in model training datasets, built with mentorship from Cash App engineers.",

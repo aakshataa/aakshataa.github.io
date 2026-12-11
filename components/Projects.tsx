@@ -18,7 +18,6 @@ export default function Projects() {
         >
           <div className="card-head">
             <h4>{p.title}</h4>
-            <span className="when">{p.when}</span>
           </div>
           <p className="where">{p.tagline}</p>
 
