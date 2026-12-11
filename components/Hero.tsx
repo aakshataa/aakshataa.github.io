@@ -59,6 +59,7 @@ export default function Hero() {
         />
         <img src="/assets/akshata.png" alt="Portrait of Akshata" width={1200} height={934} />
         <aside className="photo-note" aria-hidden={!noteOpen}>
+          <span className="note-fold" aria-hidden="true" />
           <span className="note-message">welcome :)</span>
         </aside>
       </motion.figure>

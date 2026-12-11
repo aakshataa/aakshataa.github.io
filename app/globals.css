@@ -4,6 +4,7 @@
   --bg: #fbf7f3;
   --card: #fffdfa;
   --text: #342b2a;
+  --note-text: #342b2a;
   --soft: #776866;
   --name: #2f8666;
   --accent: #705095;
@@ -11,6 +12,7 @@
   --mark: #d9c9ed;
   --tape: #a7cfb6;
   --note: #f8e9a6;
+  --note-fold: rgb(94 73 35 / 38%);
 }
 
 [data-theme="dark"] {
@@ -19,12 +21,13 @@
   --card: #2d252a;
   --text: #f7eee9;
   --soft: #c3b2b0;
-  --name: #75d7a8;
+  --name: #a8c894;
   --accent: #c7a6ed;
   --line: #493b42;
   --mark: #56416b;
-  --tape: #78b995;
-  --note: #574d32;
+  --tape: #80976e;
+  --note: #f8e9a6;
+  --note-fold: rgb(0 0 0 / 42%);
 }
 
 * { box-sizing: border-box; }
@@ -195,36 +198,60 @@ main, footer {
 .photo-note {
   position: absolute;
   z-index: 1;
-  right: -16px;
-  bottom: -18px;
+  right: -14px;
+  bottom: -20px;
   display: flex;
-  width: 170px;
-  min-height: 112px;
+  width: 176px;
+  height: 112px;
   justify-content: center;
   align-items: center;
   padding: 16px;
-  background: var(--note);
-  box-shadow: 0 9px 16px rgb(0 0 0 / 14%);
-  color: var(--text);
-  transform: translate(-10px, -12px) rotate(-8deg) scale(.84);
+  background: transparent;
+  filter: drop-shadow(0 9px 10px rgb(0 0 0 / 16%));
+  color: var(--note-text);
+  transform: translate(-10px, -12px) rotate(-5deg) scale(.84);
   opacity: 0;
   pointer-events: none;
   transition: transform 500ms cubic-bezier(.2, .8, .2, 1), opacity 260ms ease;
   text-align: center;
 }
 
-.photo-note::after {
+.photo-note::before {
   position: absolute;
-  top: 0;
-  right: 0;
-  width: 20px;
-  height: 20px;
-  background: linear-gradient(135deg, rgb(255 255 255 / 55%) 49%, rgb(0 0 0 / 10%) 51%);
-  clip-path: polygon(0 0, 100% 100%, 100% 0);
+  z-index: 0;
+  inset: 0;
+  background: var(--note);
+  clip-path: polygon(0 0, calc(100% - 36px) 0, 100% 36px, 100% 100%, 0 100%);
   content: "";
 }
 
+.note-fold {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  right: 0;
+  width: 36px;
+  height: 36px;
+  background: var(--note-fold);
+  clip-path: polygon(0 0, 27% 28%, 31% 25%, 53% 52%, 58% 49%, 80% 79%, 84% 76%, 100% 100%, 0 100%);
+  filter: drop-shadow(-2px 3px 2px rgb(0 0 0 / 24%));
+}
+
+.note-fold::after {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 51px;
+  height: 2px;
+  background: linear-gradient(to right, rgb(94 73 35 / 48%), rgb(94 73 35 / 12%));
+  content: "";
+  transform: rotate(45deg);
+  transform-origin: top left;
+}
+
 .note-message {
+  position: relative;
+  z-index: 1;
   font-family: cursive;
   font-size: 28px;
   font-weight: 500;
@@ -233,7 +260,7 @@ main, footer {
 
 .photo.is-note-open .photo-note {
   z-index: 3;
-  transform: translate(0, 0) rotate(5deg) scale(1);
+  transform: translate(0, 0) rotate(2deg) scale(1);
   opacity: 1;
 }
 
